@@ -1,29 +1,30 @@
-# Personal Travel Planner — 0.2.0
+PERSONAL TRAVEL PLANNER — 1.3.2
 
-## Antes de publicar (obrigatório)
-1. No Mac, abra o app **no mesmo endereço e navegador** onde cadastrou a Colômbia.
-2. Perfil → Backup e portabilidade → Exportar backup JSON. Guarde esse arquivo no iCloud Drive ou outra pasta privada. Confira se o arquivo foi baixado e se contém seus dados. Não envie esse arquivo ao GitHub.
-3. Descompacte o ZIP. No repositório existente, na mesma branch `main`, use Add file → Upload files. Arraste os arquivos e subpastas de dentro de `travel-planner`, preservando `src/`, `tests/` e `docs/`. Confirme o commit. Não mude de repositório, URL ou domínio. Não limpe dados do site.
-4. Aguarde a publicação em Actions; recarregue a página. Se a versão antiga aparecer, feche todas as abas do app e reabra; atualize uma vez mais. No desktop o rodapé indica v0.2.0. O service worker atualiza os arquivos, não apaga localStorage.
-5. Verifique a viagem, valores, cartões e entradas anteriores. O app usa a mesma chave `travel-planner-v1` e aceita backups de versão 1, com campos novos opcionais. O formato de dados continua versão 1. Se necessário, use Perfil → Importar backup (substituir dados). O backup restaura o conjunto inteiro; não mescla dados. Não restaure um backup antigo por cima de registros novos sem exportá-los antes.
+ATUALIZAÇÃO: mantenha seu mesmo endereço e repositório. Antes de atualizar, sincronize e exporte um backup JSON privado em cada aparelho com dados importantes. Não envie backups para o GitHub.
 
-## Como corrigir o resumo existente
-Abra a viagem → Resumo → Conferir gastos (se aparecer). Em cada gasto avulso, selecione a despesa planejada correspondente, ou marque que não corresponde a nenhuma. Também é possível em Planejamento → Mais → Vincular ao planejamento. Não cadastre novamente a despesa. Os dois registros permanecem, mas o item planejado vinculado deixa de compor as previsões pendentes. A identificação dos vínculos é manual, porque dois gastos da mesma categoria podem ser despesas distintas. Não use vínculos para representar pagamentos parciais; esta versão considera cada previsão vinculada integralmente concluída. Confira a responsabilidade dos grupos nos dois registros.
+1. Descompacte este ZIP. Envie o CONTEÚDO da pasta Personal-Travel-Planner-1.3.2 para a raiz do repositório existente, substituindo os arquivos de mesmo nome. Não envie a pasta externa inteira.
+2. Preserve src/cloud-config.js que está no seu GitHub. Este pacote de atualização NÃO contém esse arquivo. Não é necessário executar SQL, configurar outro projeto, criar conta ou mudar as chaves.
+3. Faça Commit changes e acompanhe Actions. Abra o app atualizado no computador e no celular. Confira v1.3.2 no Perfil; feche e reabra se necessário. Não limpe os dados do navegador nem desinstale o app para forçar atualização.
+4. Confirme que a sincronização está funcionando nos dois aparelhos antes de editar. Se houver conflito, guarde ambos os backups e confira antes de escolher uma cópia.
 
-O resumo exibe três números: orçamento (limite definido ou soma do planejamento), realizado (minha parte), saldo (orçamento menos realizado). Previsão final fica recolhida em Detalhes; candidatos a vínculo não conferidos suspendem essa projeção. A lista de gastos por categoria continua disponível.
+O QUE MUDOU
+- Planejamento: despesa específica (data opcional), verba da viagem (sem data), verba diária e hospedagem.
+- Verba geral permite várias despesas. Gastos sem vínculo explícito consomem a verba da categoria quando há uma única candidata (prioridade à verba diária); caso contrário, escolha o vínculo. Para gasto independente use Mais > Vincular à previsão > Gasto independente.
+- Despesas específicas podem ficar dentro de uma verba. O valor do item não é somado novamente ao orçamento; compromissos que excedam a verba aumentam a projeção de custo.
+- Pagamentos parciais: use + Gasto na previsão ou selecione a previsão ao registrar um gasto; cada pagamento é um registro. Informe o valor quitado na moeda do compromisso se o pagamento tiver sido registrado em outra moeda. Marque que o pagamento quita a despesa quando apropriado.
+- Hoje e Dia a dia: navegação por data, programação, atividades gratuitas, previsão diária e pagamentos na data real. Verbas gerais aparecem separadamente. Um compromisso incluído numa verba geral aparece no dia programado, sem nova soma no orçamento total.
+- Carteira: Excluir remove um meio de pagamento sem histórico, inclusive da seleção das viagens. Se houver histórico, o app oferece arquivamento para preservar pagamentos e saldos.
+- Excel, PDF e CSV evitam somar duas vezes despesas dentro de verbas. O detalhamento identifica a verba vinculada.
 
-## Dinheiro em espécie adquirido com Pix
-Carteira → + Dinheiro em espécie → Salvar. Na carteira criada, + Saldo → selecione COP (ou outra moeda), valor recebido, reais desembolsados incluindo taxas, forma Pix, viagem opcional e origem/observação. Ex.: R$ 1.000 por 500.000 COP. Esse Pix é uma saída de recursos para aquisição de moeda, e não um custo de consumo. A compra aparece em Movimentações globais e no resumo da viagem vinculada. Quando comprar algo em espécie, registre o gasto, selecione Dinheiro e a carteira; confirme a baixa do saldo e o valor debitado. Ex.: 100.000 COP reduzem o saldo para 400.000 COP e o orçamento em R$ 200 pela cotação efetiva. Não registre o Pix como despesa de viagem novamente. Se o Pix veio de uma conta cujo saldo também controla no app, o lançamento de aquisição não reduz essa conta automaticamente; para uma transferência entre duas contas já cadastradas e com saldo, use Transferência/saque.
+EXEMPLO SAN ANDRÉS
+1. Planejamento > + Planejar > Verba para toda a viagem. Nome Passeios, categoria Passeios / ingressos, R$ 3.500.
+2. Planejamento > + Planejar > Despesa específica. Nome Passeio em San Andrés, categoria Passeios / ingressos, valor original 1.530.000 COP, data do passeio se conhecida. Selecione a verba Passeios em Usar verba existente.
+3. No passeio, + Gasto. Data 23/10/2026. Se pagou em BRL, escolha BRL como moeda e informe 1.331,03. No campo Valor deste pagamento na moeda do compromisso, informe 765.000 (COP). Não marque quitação. Salve.
+4. A verba tem saldo R$ 2.168,97. O passeio tem 765.000 COP a pagar. O equivalente em BRL depende da cotação do planejamento.
+5. Use novamente + Gasto para registrar a segunda metade. O saldo é atualizado sem substituir o primeiro pagamento.
 
-## Poupança Viagem
-Carteira → Poupança Viagem → + Aporte mensal, em Nacional ou Internacional. Informe o valor total que pretende destinar à viagem naquele mês (editar o mesmo mês substitui o aporte). Para um gasto real no crédito, vá a Planejamento ou Dia a dia → Mais → Parcelamento. Informe o valor da sua responsabilidade no crédito, quantidade de parcelas e mês da primeira. A poupança desconta as parcelas previstas até o mês corrente por cálculo de calendário, inclusive se o app esteve fechado. A tela mostra aporte do mês, parcelas do mês, aporte líquido e saldo acumulado. Ex.: R$ 2.000 de aporte e hotel de R$ 4.000 em 8x = R$ 500/mês; R$ 1.500 de aporte líquido no mês inicial. O hotel custa R$ 4.000 no orçamento da viagem. Sem integração bancária: o valor é uma simulação de fluxo, não extrato nem confirmação de pagamento. Gastos à vista não são deduzidos automaticamente; controle-os no aporte líquido ou planeje ajuste manual. Se alterar o valor de uma despesa parcelada, confira o parcelamento associado.
+DADOS ANTIGOS
+A chave local, a estrutura de autenticação e o armazenamento na nuvem permanecem iguais. Sem migração obrigatória. Uma previsão antiga sem data continua sendo uma despesa específica; para torná-la verba, edite Tipo > Verba para toda a viagem. Pagamentos antigos podem ser revistos em Mais > Ver pagamentos ou Vincular à previsão. Se o pagamento anterior foi menor que o previsto, o app agora considera a diferença em aberto; marque a quitação se já estiver encerrado. Atribuições automáticas de despesas avulsas a verbas únicas são calculadas sem alterar os registros originais.
 
-## Preferências e relatórios
-Perfil → Preferências de refeições: Econômica, Experiência gastronômica, Alto nível, por pessoa em BRL. Ao planejar despesa, abra Preferência de refeição / quantidade, selecione a referência e marque multiplicação se quiser; o resultado registrado é o total, não uma tarifa por pessoa. Limite diário também permite multiplicação. Valores antigos de preferências são preservados internamente, mas não exibidos na configuração nova.
-Viagem → Configuração → Exportar Excel gera XLSX com gastos gerais à esquerda, despesas por dia à direita, manhã/tarde/noite/outros e aba detalhada de planejado/realizado. Adaptação do modelo Colômbia; não reprodução literal do layout e não contém fórmulas editáveis (totais calculados pelo app). Relatório PDF abre uma página para imprimir/salvar como PDF pelo navegador; no iPhone use as opções de compartilhamento/impressão do sistema.
-
-## Mac e iPhone
-A versão segue sem servidor, sem login e sem sincronização automática. Exporte o JSON no Mac, salve no iCloud Drive, abra o aplicativo no iPhone e importe o arquivo por Perfil. Abra e use sempre o mesmo contexto no iPhone (Safari ou app instalado). A importação substitui os registros locais. Para evitar conflitos, use um dispositivo como principal de cada vez e transfira o backup mais recente quando alternar. Não publique arquivos financeiros no repositório público.
-
-## Validação
-16 testes automatizados do motor financeiro aprovados. Sintaxe dos módulos validada. XLSX de teste validado como ZIP e XML. O navegador automatizado bloqueou a navegação (ERR_BLOCKED_BY_ADMINISTRATOR), de modo que fluxos visuais, impressão PDF, PWA no iPhone, cotação ao vivo e publicação não foram testados de ponta a ponta. Após publicar, teste primeiro com um backup ou uma viagem de teste. Nenhuma conta adicional é necessária.
+VALIDAÇÃO
+36 testes automatizados aprovados (finanças, exportação e sincronização simulada). A exportação XLSX do caso de exemplo foi aberta e validada estruturalmente. A execução no navegador foi impedida por política do ambiente de testes; interface, Supabase real e Safari/iPhone ainda precisam ser verificados. Não há acesso aos seus dados reais. Os testes locais exigem o arquivo src/cloud-config.js (para testar sem credenciais, use export const cloudConfig={url:'',key:''}; em uma cópia local apenas). Não substitua sua configuração de produção.
