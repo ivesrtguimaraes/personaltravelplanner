@@ -1,30 +1,31 @@
-PERSONAL TRAVEL PLANNER — 1.3.2
+PERSONAL TRAVEL PLANNER — 1.3.3
 
-ATUALIZAÇÃO: mantenha seu mesmo endereço e repositório. Antes de atualizar, sincronize e exporte um backup JSON privado em cada aparelho com dados importantes. Não envie backups para o GitHub.
+ATUALIZAR SEM PERDER DADOS
+1. Sincronize Mac e iPhone e exporte um backup JSON de cada aparelho. Não publique os backups.
+2. Descompacte o ZIP. Envie o CONTEÚDO da pasta Personal-Travel-Planner-1.3.3 para a raiz do mesmo repositório GitHub, substituindo os arquivos de mesmo nome.
+3. Preserve src/cloud-config.js no repositório. O ZIP de atualização não inclui esse arquivo. Não execute SQL novamente. O banco de dados existente é compatível.
+4. Aguarde a publicação em Actions. Reabra o aplicativo no Mac e iPhone. Confira a versão 1.3.3 em Perfil. Não limpe armazenamento, nem desinstale o app. Se houver conflito, exporte as duas versões antes de escolher uma.
 
-1. Descompacte este ZIP. Envie o CONTEÚDO da pasta Personal-Travel-Planner-1.3.2 para a raiz do repositório existente, substituindo os arquivos de mesmo nome. Não envie a pasta externa inteira.
-2. Preserve src/cloud-config.js que está no seu GitHub. Este pacote de atualização NÃO contém esse arquivo. Não é necessário executar SQL, configurar outro projeto, criar conta ou mudar as chaves.
-3. Faça Commit changes e acompanhe Actions. Abra o app atualizado no computador e no celular. Confira v1.3.2 no Perfil; feche e reabra se necessário. Não limpe os dados do navegador nem desinstale o app para forçar atualização.
-4. Confirme que a sincronização está funcionando nos dois aparelhos antes de editar. Se houver conflito, guarde ambos os backups e confira antes de escolher uma cópia.
+DIA A DIA
+- Uma única aba Dia a dia, com botão Hoje, calendário, dias anterior/próximo e programação ordenada por hora.
+- Horários padrão de refeições: 08:00, 12:00 e 18:00. Ao criar despesas diárias, informe outro horário se quiser. Use Horários das refeições para alterar um período, ou Horário no próprio item para alterar somente aquele dia. A alteração não cria outro gasto.
+- + Previsão: deslocamento, refeição ou outra despesa com data e hora. + Atividade: compromisso gratuito. + Gasto: despesa realizada na hora selecionada (ou avulsa). Verbas sem data ficam separadas. Ao adicionar um gasto a um item já planejado, confira a data efetiva do pagamento.
 
-O QUE MUDOU
-- Planejamento: despesa específica (data opcional), verba da viagem (sem data), verba diária e hospedagem.
-- Verba geral permite várias despesas. Gastos sem vínculo explícito consomem a verba da categoria quando há uma única candidata (prioridade à verba diária); caso contrário, escolha o vínculo. Para gasto independente use Mais > Vincular à previsão > Gasto independente.
-- Despesas específicas podem ficar dentro de uma verba. O valor do item não é somado novamente ao orçamento; compromissos que excedam a verba aumentam a projeção de custo.
-- Pagamentos parciais: use + Gasto na previsão ou selecione a previsão ao registrar um gasto; cada pagamento é um registro. Informe o valor quitado na moeda do compromisso se o pagamento tiver sido registrado em outra moeda. Marque que o pagamento quita a despesa quando apropriado.
-- Hoje e Dia a dia: navegação por data, programação, atividades gratuitas, previsão diária e pagamentos na data real. Verbas gerais aparecem separadamente. Um compromisso incluído numa verba geral aparece no dia programado, sem nova soma no orçamento total.
-- Carteira: Excluir remove um meio de pagamento sem histórico, inclusive da seleção das viagens. Se houver histórico, o app oferece arquivamento para preservar pagamentos e saldos.
-- Excel, PDF e CSV evitam somar duas vezes despesas dentro de verbas. O detalhamento identifica a verba vinculada.
+POUPANÇA VIAGEM
+- Novo menu Poupança. Nacional e Internacional têm saldos separados.
+- Aporte recorrente: mensal a partir de um mês; opcionalmente, um valor recorrente para um mês específico a cada ano. A regra anual substitui a mensal naquele mês. Aporte do mês substitui ambas, inclusive com zero. Não se soma o aporte recorrente ao específico.
+- Consulte os meses na tabela ou pelo seletor; escolha horizonte de 12 ou 24 meses. Veja entradas, saídas e saldo acumulado; selecione um mês para ver os detalhes.
+- O saldo é uma projeção de controle, não o saldo bancário real. Aportes recorrentes não confirmados e faturas programadas não são confirmados junto ao banco.
+- Carteira > + Saldo: escolha Poupança Nacional ou Internacional, valor em reais e valor recebido. Vincule à viagem para constar em seu relatório. A aquisição reduz a poupança uma vez; transferências entre carteiras não a reduzem de novo. Gasto com saldo previamente adquirido deve usar a baixa de saldo da carteira. Pix direto, débito direto e dinheiro não previamente registrado como saldo reduzem a poupança da viagem.
+- Compras de moeda anteriores sem fonte explícita são classificadas pela viagem vinculada ou, na ausência, moeda estrangeira = Internacional e BRL = Nacional. Confira e edite as movimentações antigas. Confira também se os aportes anteriores representavam dinheiro bruto reservado ou já descontado das compras; ajuste se necessário. Não recadastre compras já lançadas. Despesas antigas não vinculadas ao saldo da carteira continuam sendo tratadas como pagamentos diretos: confira as baixas para evitar duplicação.
+- Cartões de crédito: abra Carteira > Editar, preencha fechamento e vencimento. A primeira fatura é estimada com essas datas; compras no dia do fechamento são conservadoramente atribuídas ao próximo ciclo. Sem esses dados, assume-se mês seguinte. O mês da primeira fatura pode ser ajustado manualmente no lançamento. O vencimento real depende do emissor.
+- Registre parcelas diretamente no gasto (quantidade e primeira fatura). O valor integral continua no orçamento da viagem, e as parcelas no fluxo da poupança. Parcelamentos manuais antigos continuam válidos e não são somados novamente. Confira os antigos na Poupança. Compras no crédito sem parcelamento manual entram automaticamente, inclusive anteriores, com mês estimado quando não havia dados.
+- Despesas pagas por outro grupo não saem da sua poupança. Reembolsos/acertos entre grupos ainda não entram automaticamente no fluxo de caixa; confira-os separadamente. Não há movimentação bancária real.
 
-EXEMPLO SAN ANDRÉS
-1. Planejamento > + Planejar > Verba para toda a viagem. Nome Passeios, categoria Passeios / ingressos, R$ 3.500.
-2. Planejamento > + Planejar > Despesa específica. Nome Passeio em San Andrés, categoria Passeios / ingressos, valor original 1.530.000 COP, data do passeio se conhecida. Selecione a verba Passeios em Usar verba existente.
-3. No passeio, + Gasto. Data 23/10/2026. Se pagou em BRL, escolha BRL como moeda e informe 1.331,03. No campo Valor deste pagamento na moeda do compromisso, informe 765.000 (COP). Não marque quitação. Salve.
-4. A verba tem saldo R$ 2.168,97. O passeio tem 765.000 COP a pagar. O equivalente em BRL depende da cotação do planejamento.
-5. Use novamente + Gasto para registrar a segunda metade. O saldo é atualizado sem substituir o primeiro pagamento.
-
-DADOS ANTIGOS
-A chave local, a estrutura de autenticação e o armazenamento na nuvem permanecem iguais. Sem migração obrigatória. Uma previsão antiga sem data continua sendo uma despesa específica; para torná-la verba, edite Tipo > Verba para toda a viagem. Pagamentos antigos podem ser revistos em Mais > Ver pagamentos ou Vincular à previsão. Se o pagamento anterior foi menor que o previsto, o app agora considera a diferença em aberto; marque a quitação se já estiver encerrado. Atribuições automáticas de despesas avulsas a verbas únicas são calculadas sem alterar os registros originais.
+RELATÓRIO
+- Nova aba Relatório com orçamento, realizado, saldo, barras por categoria e saídas da poupança por mês, desde a primeira compra/pagamento até o último vencimento. Cada mês mostra também o gasto registrado no período. São perspectivas diferentes: não some ambos.
+- Compra de moeda vinculada à viagem consta no mês da aquisição, enquanto o gasto com essa moeda entra no custo realizado na data da despesa.
+- Excel: Planejamento, Despesas realizadas e Fluxo mensal. PDF: abra Relatório > PDF e salve pelo diálogo de impressão. Valores das faturas são programados, não baixas confirmadas. Compras de moeda sem viagem vinculada aparecem na Poupança, não no relatório de uma viagem específica.
 
 VALIDAÇÃO
-36 testes automatizados aprovados (finanças, exportação e sincronização simulada). A exportação XLSX do caso de exemplo foi aberta e validada estruturalmente. A execução no navegador foi impedida por política do ambiente de testes; interface, Supabase real e Safari/iPhone ainda precisam ser verificados. Não há acesso aos seus dados reais. Os testes locais exigem o arquivo src/cloud-config.js (para testar sem credenciais, use export const cloudConfig={url:'',key:''}; em uma cópia local apenas). Não substitua sua configuração de produção.
+46 testes automatizados aprovados, código validado sintaticamente, Excel aberto com openpyxl e aba Fluxo mensal conferida. Navegação em Chromium bloqueada por ERR_BLOCKED_BY_ADMINISTRATOR; interface, impressão PDF no iPhone e sincronização com o Supabase real precisam ser conferidas pelo usuário. Nenhuma nova conta, chave ou alteração SQL necessária.
