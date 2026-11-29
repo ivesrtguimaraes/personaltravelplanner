@@ -16,14 +16,19 @@ export function realized(e){return e.actual?round(number(e.actual.brl)):0}
 // A budget is an allowance, not a second expense. Child plans consume that allowance.
 export const ownPlan=(e,t)=>round(planned(e)*share(e,t));
 export const ownActual=(e,t)=>round(realized(e)*share(e,t));
+export function budgetCandidates(plans,e){
+ const match=q=>q.envelope&&q.plan&&q.id!==e.id&&(q.category===e.category||q.category==='Alimentação geral'&&food.includes(e.category))&&(!q.date||q.date===e.date)&&(!e.envelope||!!e.date&&!q.date);
+ return plans.filter(match).sort((a,b)=>Number(!!b.date)-Number(!!a.date)||Number(b.category===e.category)-Number(a.category===e.category)||a.id.localeCompare(b.id));
+}
+export function preferredBudget(plans,e){let candidates=budgetCandidates(plans,e),first=candidates[0];if(!first)return null;let same=candidates.filter(q=>!!q.date===!!first.date&&(q.category===e.category)===(first.category===e.category));return same.length===1?first:null;}
 export function budgetModel(t,entries,asOf=today()){
  let es=entries.filter(e=>e.trip===t.id),plans=es.filter(e=>e.plan),byId=new Map(plans.map(e=>[e.id,e]));
- const parent=e=>{let p=byId.get(e.budgetId);return p?.envelope&&!e.envelope&&p.id!==e.id&&p.category===e.category&&(!p.date||p.date===e.date)?p:null};
+ const parent=e=>{if(e.envelope&&!e.date)return null;let p=byId.get(e.budgetId);return budgetCandidates(plans,e).includes(p)?p:preferredBudget(plans,e)};
  const match=(p,e)=>(p.category===e.category||p.category==='Alimentação geral'&&food.includes(e.category));
  const target=new Map(), payments=new Map(plans.map(e=>[e.id,[]]));
  for(let e of es.filter(e=>e.actual)){
   let p=e.plan?e:byId.get(e.linkedPlanId);
-  if(!p&&!e.checkedUnlinked){let date=e.actual.date||e.date;let daily=plans.filter(q=>q.envelope&&q.date&&q.date===date&&match(q,e));let general=plans.filter(q=>q.envelope&&!q.date&&match(q,e));let candidates=daily.length?daily:general;if(candidates.length===1)p=candidates[0]}
+  if(!p&&!e.checkedUnlinked){let date=e.date||e.actual.date;let specific=plans.filter(q=>!q.envelope&&!q.activity&&!q.included&&q.date===date&&q.category===e.category&&(q.name||'').trim().toLowerCase()===(e.name||'').trim().toLowerCase()&&!!q.name);p=specific.length===1?specific[0]:preferredBudget(plans,{...e,date})}
   if(p){target.set(e.id,p.id);payments.get(p.id).push(e)}
  }
  const items=new Map();
@@ -33,11 +38,11 @@ export function budgetModel(t,entries,asOf=today()){
   let complete=p.included||ps.some(e=>e.closePlan===true),left=complete?0:Math.max(0,unit-covered),remaining=round(left*rate);
   items.set(p.id,{planned:ownPlan(p,t),paid,remaining,foreignLeft:left,currency:cur,complete:complete||remaining===0,payments:ps,parent:parent(p)?.id??null,pending:remaining});
  }
- for(let p of plans.filter(e=>e.envelope)){
+ for(let p of plans.filter(e=>e.envelope).sort((a,b)=>Number(!!b.date)-Number(!!a.date))){
   let children=plans.filter(e=>parent(e)?.id===p.id),ps=payments.get(p.id),paid=round(ps.reduce((a,e)=>a+ownActual(e,t),0)+children.reduce((a,e)=>a+items.get(e.id).paid,0));
   let remaining=round(ownPlan(p,t)-paid),committed=round(children.reduce((a,e)=>a+items.get(e.id).pending,0));
   let active=t.status!=='Concluída'&&(!p.date||p.date>=asOf);let reserved=active?Math.max(0,remaining):0;
-  items.set(p.id,{planned:ownPlan(p,t),paid,remaining,committed,free:round(remaining-committed),payments:ps,children,complete:false,parent:null,pending:Math.max(reserved,committed)});
+  items.set(p.id,{planned:ownPlan(p,t),paid,remaining,committed,free:round(remaining-committed),payments:ps,children,complete:false,parent:parent(p)?.id??null,pending:Math.max(reserved,committed)});
  }
  const roots=plans.filter(e=>!parent(e));return {es,plans,roots,items,target};
 }
@@ -54,7 +59,7 @@ export function analysis(trips,entries,type){let ts=trips.filter(t=>t.status==='
 export function validateBackup(x){if(!x||x.version!==VERSION||!x.profile||typeof x.profile.name!=='string'||!Array.isArray(x.profile.people)||!['accounts','trips','entries','movements','categories'].every(k=>Array.isArray(x[k]))||!x.rates||typeof x.rates!=='object')throw Error('Arquivo incompatível com esta versão.');for(let k of ['accounts','trips','entries','movements']){let seen=new Set();for(let v of x[k]){if(!v||typeof v.id!=='string'||seen.has(v.id))throw Error('Registro inválido ou duplicado: '+k);seen.add(v.id)}}for(let t of x.trips){if(!Array.isArray(t.groups)||!Array.isArray(t.people)||!Array.isArray(t.methods)||!t.groups.some(g=>g.id===t.mine))throw Error('Viagem inválida.')}for(let e of x.entries){if(!x.trips.some(t=>t.id===e.trip)||!e.shares||e.plan&&(!Number.isFinite(e.plan.amount)||!Number.isFinite(e.plan.rate))||e.actual&&(!Number.isFinite(e.actual.brl)||!Array.isArray(e.actual.payments)))throw Error('Despesa inválida.')}for(let k of ['savings','installments'])if(x[k]!==undefined&&!Array.isArray(x[k]))throw Error('Dados de poupança inválidos.');for(let a of x.savings??[])if(!a.id||!['Nacional','Internacional'].includes(a.type)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(a.month)||!Number.isFinite(a.amount)||a.amount<0)throw Error('Aporte inválido.');for(let a of x.installments??[])if(!a.id||!x.entries.some(e=>e.id===a.entry)||!['Nacional','Internacional'].includes(a.type)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(a.start)||!Number.isFinite(a.total)||a.total<=0||!Number.isInteger(a.count)||a.count<1||a.count>120)throw Error('Parcelamento inválido.');if(x.savingRules!==undefined&&!Array.isArray(x.savingRules))throw Error('Aportes recorrentes inválidos.');for(let r of x.savingRules??[])if(!['Nacional','Internacional'].includes(r.type)||!validMonth(r.start)||!Number.isFinite(r.amount)||r.amount<0)throw Error('Aporte recorrente inválido.');ledger(x.movements,x.entries,true);return x}
 
 // Unlinked actuals are never silently matched. Only show candidates in same category.
-export function unlinked(t,entries){let m=budgetModel(t,entries);return m.es.filter(e=>e.actual&&!e.plan&&!e.checkedUnlinked&&!m.target.has(e.id)&&m.plans.some(p=>!p.envelope&&!p.included&&p.category===e.category&&!m.items.get(p.id).complete))}
+export function unlinked(t,entries){let m=budgetModel(t,entries);return m.es.filter(e=>e.actual&&!e.plan&&!m.target.has(e.id))}
 export function monthAt(start,offset){let [y,m]=start.split('-').map(Number);let d=new Date(Date.UTC(y,m-1+offset,1));return d.toISOString().slice(0,7)}
 export function installmentParts(x){let cents=Math.round(x.total*100),q=Math.floor(cents/x.count),rem=cents%x.count;return Array.from({length:x.count},(_,i)=>({month:monthAt(x.start,i),amount:(q+(i<rem?1:0))/100}))}
 export function savingsSummary(state,type,month){let row=savingsTimeline(state,type,month,month)[0]??{balance:0,deposit:0,deducted:0,net:0};let events=cashEvents(state).filter(x=>x.type===type);let deducted=round(events.filter(x=>x.month<=month).reduce((a,x)=>a+x.amount,0));return {balance:row.balance,deposits:round(row.balance+deducted),deducted,future:round(events.filter(x=>x.month>month).reduce((a,x)=>a+x.amount,0)),monthDeposit:row.deposit,monthDeducted:row.deducted,monthNet:row.net}}
@@ -76,3 +81,26 @@ export function depositFor(state,type,month){let exact=(state.savings??[]).find(
 export function savingsTimeline(state,type,start,end){let events=cashEvents(state).filter(e=>e.type===type),first=[start,...events.map(e=>e.month),...(state.savings??[]).filter(x=>x.type===type).map(x=>x.month),...(state.savingRules??[]).filter(x=>x.type===type).map(x=>x.start)].filter(validMonth).sort()[0];let balance=0,rows=[];for(let m=first,i=0;m<=end&&i<2400;m=monthAt(m,1),i++){let d=depositFor(state,type,m),out=events.filter(e=>e.month===m),deducted=round(out.reduce((a,e)=>a+e.amount,0)),opening=balance;balance=round(balance+d.amount-deducted);if(m>=start)rows.push({month:m,opening,deposit:d.amount,explicit:d.explicit,planned:d.planned,out,deducted,net:round(d.amount-deducted),balance})}return rows}
 export function tripCashTimeline(state,t){let events=cashEvents(state,t.id),incurred=(state.entries??[]).filter(e=>e.trip===t.id&&e.actual&&(e.actual.date||e.date));let months=[...events.map(e=>e.month),...incurred.map(e=>(e.actual.date||e.date).slice(0,7)),t.start?.slice(0,7),t.end?.slice(0,7)].filter(validMonth).sort();if(!months.length)return [];let rows=[];for(let m=months[0],i=0;m<=months.at(-1)&&i<2400;m=monthAt(m,1),i++){let items=events.filter(e=>e.month===m);rows.push({month:m,items,total:round(items.reduce((a,e)=>a+e.amount,0)),incurred:round(incurred.filter(e=>(e.actual.date||e.date).slice(0,7)===m).reduce((a,e)=>a+ownActual(e,t),0)),currency:round(items.filter(e=>e.kind==='Carteira').reduce((a,e)=>a+e.amount,0)),credit:round(items.filter(e=>e.method==='Crédito'&&e.kind!=='Carteira').reduce((a,e)=>a+e.amount,0))})}return rows}
 export function agendaTime(e){return e.time||({'Café da manhã':'08:00','Almoço':'12:00','Jantar':'18:00'}[e.category]??'')}
+
+// Daily agenda is a view of commitments, never a second copy of their payments.
+export function agendaItems(t,entries,date){let m=budgetModel(t,entries),allScheduled=m.es.filter(e=>e.date===date&&(e.plan||!e.actual)),dailyBudgets=allScheduled.filter(e=>e.envelope&&m.items.get(e.id)?.children?.length),scheduled=allScheduled.filter(e=>!dailyBudgets.includes(e)),payments=m.es.filter(e=>e.actual&&(e.actual.date||e.date)===date&&!scheduled.some(x=>x.id===e.id));return {scheduled,dailyBudgets,standalone:payments.filter(e=>{let target=m.plans.find(p=>p.id===m.target.get(e.id));return !target?.date||dailyBudgets.includes(target)}),otherPayments:payments.filter(e=>{let target=m.plans.find(p=>p.id===m.target.get(e.id));return target?.date&&target.date!==date})};}
+// The original food allowance stays intact. Allocate its remaining balance proportionally
+// among still-unpaid dated meals, after reserving fixed commitments. No data is mutated.
+export function rootPlan(m,id){let p=m.plans.find(e=>e.id===id);while(p&&m.items.get(p.id)?.parent)p=m.plans.find(e=>e.id===m.items.get(p.id).parent);return p;}
+export function paymentTree(m,id){let q=m.items.get(id);return q?[...q.payments,...(q.children??[]).flatMap(e=>paymentTree(m,e.id))]:[];}
+export function mealAdjustment(t,entries,asOf=today()){
+ let m=budgetModel(t,entries,asOf), foodRoot=m.roots.filter(e=>food.includes(e.category)), rootIds=new Set(foodRoot.map(e=>e.id));
+ let foodPlans=m.plans.filter(e=>rootIds.has(rootPlan(m,e.id)?.id));
+ let planIds=new Set(foodPlans.map(e=>e.id));
+ let spent=round(m.es.filter(e=>e.actual&&(planIds.has(m.target.get(e.id))||food.includes(e.category)&&!m.target.has(e.id))).reduce((a,e)=>a+ownActual(e,t),0));
+ let total=round(foodRoot.reduce((a,e)=>a+ownPlan(e,t),0));
+ let last=foodPlans.filter(e=>e.date&&paymentTree(m,e.id).some(p=>(p.actual.date||p.date)>=e.date)).map(e=>e.date).sort().at(-1)||asOf;
+ let from=last>asOf?last:asOf;
+ let eligible=foodPlans.filter(e=>e.date&&e.date>=from&&!e.protected&&!e.included&&!e.activity&&m.items.get(e.id).paid===0&&ownPlan(e,t)>0&&(!e.envelope||!m.items.get(e.id).children?.length));
+ let ids=new Set(eligible.map(e=>e.id));
+ function reserve(e){let q=m.items.get(e.id);if(ids.has(e.id))return {fixed:0,flex:true};if(!e.envelope)return {fixed:!q.complete&&(e.protected||q.paid>0||!e.date||e.date>=from)?q.remaining:0,flex:false};let parts=(q.children??[]).map(reserve),fixed=parts.reduce((a,c)=>a+c.fixed,0),flex=parts.some(c=>c.flex);if(!flex&&(!e.date||e.protected||e.date>=from&&q.paid===0))fixed=Math.max(0,q.remaining,fixed);return {fixed,flex};}
+ let fixed=round(foodRoot.reduce((a,e)=>a+reserve(e).fixed,0));let available=round(total-spent-fixed),weight=eligible.reduce((a,e)=>a+ownPlan(e,t),0),cents=Math.max(0,Math.round(available*100)),used=0;let adjusted=new Map();
+ eligible.sort((a,b)=>a.date.localeCompare(b.date)||agendaTime(a).localeCompare(agendaTime(b))||a.id.localeCompare(b.id)).forEach((e,i)=>{let v=i===eligible.length-1?cents-used:Math.min(cents-used,Math.round(cents*ownPlan(e,t)/weight));used+=v;adjusted.set(e.id,v/100)});
+ return {total,spent,available,adjusted,count:eligible.length,fixed,from};
+}
+export function allocation(t,entries){let m=budgetModel(t,entries),s=sumTrip(t,entries);let commitments=round(m.plans.filter(e=>!e.envelope).reduce((a,e)=>a+m.items.get(e.id).remaining,0));return {allocated:s.plan,unallocated:round(s.limit-s.plan),commitments,free:round(s.remaining-commitments)};}
