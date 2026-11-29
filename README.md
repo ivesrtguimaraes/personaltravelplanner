@@ -1,4 +1,5 @@
-# Personal Travel Planner 1.3.3
-Aplicativo PWA pessoal de planejamento de viagens e controle financeiro. GitHub Pages, Supabase (opcional, configurado no repositório) e câmbio Frankfurter. Consulte LEIA-ME.txt para instruções de atualização, uso e limitações. Este pacote de atualização omite src/cloud-config.js para preservar a configuração existente. Para uma instalação nova, consulte SINCRONIZACAO.md.
+# Personal Travel Planner 1.3.4
 
-Testes: `npm test` (requer src/cloud-config.js, com configuração vazia em ambiente isolado de teste). Não copie chaves privadas ou backups para o GitHub.
+PWA de planejamento, agenda e gestão financeira. Consulte LEIA-ME.txt para atualizar e usar. Este pacote omite `src/cloud-config.js` para preservar a configuração de nuvem existente. Para instalação nova, consulte SINCRONIZACAO.md. Não publique backups nem chaves privadas.
+
+Testes: `npm test`. Para testar isoladamente, crie `src/cloud-config.js` com `export const cloudConfig={url:'',key:''};` somente no ambiente de teste. Não substitua a configuração real do repositório.

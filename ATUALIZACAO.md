@@ -1,31 +1,20 @@
-PERSONAL TRAVEL PLANNER — 1.3.3
+PERSONAL TRAVEL PLANNER — 1.3.4
 
-ATUALIZAR SEM PERDER DADOS
-1. Sincronize Mac e iPhone e exporte um backup JSON de cada aparelho. Não publique os backups.
-2. Descompacte o ZIP. Envie o CONTEÚDO da pasta Personal-Travel-Planner-1.3.3 para a raiz do mesmo repositório GitHub, substituindo os arquivos de mesmo nome.
-3. Preserve src/cloud-config.js no repositório. O ZIP de atualização não inclui esse arquivo. Não execute SQL novamente. O banco de dados existente é compatível.
-4. Aguarde a publicação em Actions. Reabra o aplicativo no Mac e iPhone. Confira a versão 1.3.3 em Perfil. Não limpe armazenamento, nem desinstale o app. Se houver conflito, exporte as duas versões antes de escolher uma.
+ATUALIZAÇÃO
+1. Exporte um backup JSON privado em Perfil antes de atualizar. Confira a sincronização. Se os dispositivos estiverem em conflito, guarde ambos os backups antes de continuar.
+2. Extraia o ZIP. Envie o conteúdo da pasta Personal-Travel-Planner-1.3.4 à raiz do mesmo repositório GitHub, substituindo arquivos de mesmo nome. Não envie o ZIP, backups ou a pasta externa inteira.
+3. Preserve src/cloud-config.js no repositório. Ele foi propositalmente omitido neste pacote. Não é necessário executar SQL ou mudar o Supabase.
+4. Faça commit e acompanhe Actions. Atualize o app no computador e no iPhone; confira 1.3.4 em Perfil. Não limpe os dados de navegação. Evite registrar despesas enquanto os aparelhos estiverem com versões diferentes.
+5. Confira o resumo e as verbas das viagens antigas. A nova regra associa previsões e verbas compatíveis automaticamente; os registros originais não são apagados, mas os totais podem mudar para evitar somas duplicadas. Em caso de ambiguidade, revise os vínculos. Gastos antigos sem previsão aparecem em Conferir gastos.
 
-DIA A DIA
-- Uma única aba Dia a dia, com botão Hoje, calendário, dias anterior/próximo e programação ordenada por hora.
-- Horários padrão de refeições: 08:00, 12:00 e 18:00. Ao criar despesas diárias, informe outro horário se quiser. Use Horários das refeições para alterar um período, ou Horário no próprio item para alterar somente aquele dia. A alteração não cria outro gasto.
-- + Previsão: deslocamento, refeição ou outra despesa com data e hora. + Atividade: compromisso gratuito. + Gasto: despesa realizada na hora selecionada (ou avulsa). Verbas sem data ficam separadas. Ao adicionar um gasto a um item já planejado, confira a data efetiva do pagamento.
-
-POUPANÇA VIAGEM
-- Novo menu Poupança. Nacional e Internacional têm saldos separados.
-- Aporte recorrente: mensal a partir de um mês; opcionalmente, um valor recorrente para um mês específico a cada ano. A regra anual substitui a mensal naquele mês. Aporte do mês substitui ambas, inclusive com zero. Não se soma o aporte recorrente ao específico.
-- Consulte os meses na tabela ou pelo seletor; escolha horizonte de 12 ou 24 meses. Veja entradas, saídas e saldo acumulado; selecione um mês para ver os detalhes.
-- O saldo é uma projeção de controle, não o saldo bancário real. Aportes recorrentes não confirmados e faturas programadas não são confirmados junto ao banco.
-- Carteira > + Saldo: escolha Poupança Nacional ou Internacional, valor em reais e valor recebido. Vincule à viagem para constar em seu relatório. A aquisição reduz a poupança uma vez; transferências entre carteiras não a reduzem de novo. Gasto com saldo previamente adquirido deve usar a baixa de saldo da carteira. Pix direto, débito direto e dinheiro não previamente registrado como saldo reduzem a poupança da viagem.
-- Compras de moeda anteriores sem fonte explícita são classificadas pela viagem vinculada ou, na ausência, moeda estrangeira = Internacional e BRL = Nacional. Confira e edite as movimentações antigas. Confira também se os aportes anteriores representavam dinheiro bruto reservado ou já descontado das compras; ajuste se necessário. Não recadastre compras já lançadas. Despesas antigas não vinculadas ao saldo da carteira continuam sendo tratadas como pagamentos diretos: confira as baixas para evitar duplicação.
-- Cartões de crédito: abra Carteira > Editar, preencha fechamento e vencimento. A primeira fatura é estimada com essas datas; compras no dia do fechamento são conservadoramente atribuídas ao próximo ciclo. Sem esses dados, assume-se mês seguinte. O mês da primeira fatura pode ser ajustado manualmente no lançamento. O vencimento real depende do emissor.
-- Registre parcelas diretamente no gasto (quantidade e primeira fatura). O valor integral continua no orçamento da viagem, e as parcelas no fluxo da poupança. Parcelamentos manuais antigos continuam válidos e não são somados novamente. Confira os antigos na Poupança. Compras no crédito sem parcelamento manual entram automaticamente, inclusive anteriores, com mês estimado quando não havia dados.
-- Despesas pagas por outro grupo não saem da sua poupança. Reembolsos/acertos entre grupos ainda não entram automaticamente no fluxo de caixa; confira-os separadamente. Não há movimentação bancária real.
-
-RELATÓRIO
-- Nova aba Relatório com orçamento, realizado, saldo, barras por categoria e saídas da poupança por mês, desde a primeira compra/pagamento até o último vencimento. Cada mês mostra também o gasto registrado no período. São perspectivas diferentes: não some ambos.
-- Compra de moeda vinculada à viagem consta no mês da aquisição, enquanto o gasto com essa moeda entra no custo realizado na data da despesa.
-- Excel: Planejamento, Despesas realizadas e Fluxo mensal. PDF: abra Relatório > PDF e salve pelo diálogo de impressão. Valores das faturas são programados, não baixas confirmadas. Compras de moeda sem viagem vinculada aparecem na Poupança, não no relatório de uma viagem específica.
+USO
+- Planejamento: crie uma verba para toda a viagem (ex.: Passeios R$ 3.500, Uber R$ 800) ou uma despesa específica. A previsão específica usa a verba da mesma categoria/data quando houver uma correspondência prioritária única; uma verba geral também pode conter verbas diárias. Se não houver verba específica, o planejamento integra o orçamento da viagem. Quando houver opções ambíguas, selecione uma delas.
+- Registrar: na previsão, toque Confirmar gasto. Ajuste o valor efetivo e a data do pagamento. Em compromissos específicos, informe se o pagamento é final. Para pagamento parcial em outra moeda, informe o valor quitado na moeda do compromisso quando souber (ex.: 765000 COP pagos por R$ 1331,03). Para vários pagamentos, use + Pagamento. O saldo em BRL usa a cotação do planejamento; pode ser atualizado no planejamento.
+- Dia a dia: mostra a atividade na data de uso, com previsto, pago e saldo/a pagar na mesma linha. Pagamentos antecipados permanecem nas datas reais e aparecem agrupados em Pagamentos de atividades de outros dias. Gastos contra verbas gerais aparecem no dia do pagamento, mesmo sem previsão individual com horário.
+- Excluir: na linha da previsão, Mais > Pagamentos > Excluir. A previsão permanece; saldo, carteira, poupança e relatórios são recalculados. Para apagar uma despesa avulsa antiga ou um gasto contra verba geral que aparece na agenda, use Excluir na própria linha. Confirme somente após verificar o registro. Se houver pagamentos dependentes, não é possível apagar a previsão sem resolvê-los antes.
+- Orçamento dinâmico: em Resumo, Planejamento e Dia a dia, o aplicativo recalcula automaticamente as recomendações de valores das refeições futuras ainda não pagas (proporcionalmente aos valores previstos), considerando gastos reais, saldo e despesas protegidas. O ajuste é uma recomendação atualizada, exibida como Ajustado; os valores originais são preservados. A sugestão considera alimentação, não transfere verba de outras categorias automaticamente. O valor sugerido aparece no formulário de confirmação para refeições ainda não pagas. Se houver saldo insuficiente, a recomendação será zero e o saldo negativo ficará visível.
+- No resumo, Orçamento é o limite da viagem; Planejado é a soma das verbas/despesas-raiz sem duplicar filhos; Gasto é o realizado; Saldo do orçamento é limite menos gasto. Ainda não planejado é limite menos valores já alocados. Despesas específicas a pagar são estimativas/compromissos pendentes, não todas as verbas disponíveis. Se não houver limite informado, o orçamento acompanha a soma do planejamento.
+- A carteira, o fluxo mensal da poupança e o relatório continuam disponíveis. A compra de moeda consta no fluxo da poupança, não como um painel explicativo no resumo.
 
 VALIDAÇÃO
-46 testes automatizados aprovados, código validado sintaticamente, Excel aberto com openpyxl e aba Fluxo mensal conferida. Navegação em Chromium bloqueada por ERR_BLOCKED_BY_ADMINISTRATOR; interface, impressão PDF no iPhone e sincronização com o Supabase real precisam ser conferidas pelo usuário. Nenhuma nova conta, chave ou alteração SQL necessária.
+58 testes Node aprovados (46 anteriores e 12 novos). Teste da interface feito em Chromium com página isolada e armazenamento simulado: confirmação de almoço R$ 480,24, recomendação R$ 209,88 para as próximas refeições no cenário de teste, exclusão do pagamento preservando previsão, vinculação automática de nova previsão e checagem de overflow horizontal em 320/375/390/430/768/1280 px nas telas da viagem. Navegação HTTP bloqueada no ambiente; publicação GitHub, Safari/iPhone, service worker e sincronização Supabase real não foram testados nesta versão. Faça backup e valide com dados de teste antes de uso real.
