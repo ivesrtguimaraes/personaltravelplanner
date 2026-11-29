@@ -1,4 +1,4 @@
-# Personal Travel Planner 1.3.4
+# Personal Travel Planner 1.3.5
 
 PWA de planejamento, agenda e gestão financeira. Consulte LEIA-ME.txt para atualizar e usar. Este pacote omite `src/cloud-config.js` para preservar a configuração de nuvem existente. Para instalação nova, consulte SINCRONIZACAO.md. Não publique backups nem chaves privadas.
 
