@@ -1,5 +1,3 @@
-# Validação 1.3.4
+# Validação 1.3.5
 
-- 58 testes Node aprovados, incluindo pagamentos parciais, agenda sem duplicação, exclusão, verbas aninhadas, ajuste alimentar e compatibilidade financeira.
-- Teste de interface no Chromium via página isolada, com CSS e código dos módulos carregados diretamente e armazenamento simulado. Confirmação e exclusão de pagamento, recomendação dinâmica e vínculo automático exercitados. Larguras 320, 375, 390, 430, 768 e 1280 px verificadas quanto a overflow horizontal nas abas Resumo, Planejamento, Dia a dia e Relatório; também Carteira, Poupança, Análises e Perfil em 390 px. Nenhum erro JS observado no cenário.
-- O servidor HTTP local e a navegação HTTPS de teste foram bloqueados pelo ambiente. Safari, sincronização Supabase real, publicação GitHub Pages e cache PWA ainda precisam de validação no dispositivo. A interface foi verificada em Chromium, não em Safari.
+66 testes Node passaram. As mudanças de cálculo estão cobertas em tests/closure-transfer.test.js. Os 58 testes anteriores continuam passando, com a expectativa da verba não alocada atualizada para zero, pois o orçamento é a soma do planejamento. Interface exercitada em Chromium isolado com estado de teste e armazenamento simulado: transferência de R$ 100, resumo, aba Dia a dia sem quadro de alimentação, encerramento e reabertura. Resumo sem overflow em 320, 390 e 1280 px. Navegação de rede bloqueada; não houve teste de publicação real, Safari ou Supabase real. Arquivo cloud-config.js temporário para testes removido do pacote. Veja LEIA-ME.txt.
